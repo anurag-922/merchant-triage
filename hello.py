@@ -1,14 +1,14 @@
-import os;
-import time;
-import logging
+import os
+import time
 
-from dotenv import load_dotenv;
-from google import genai;
 
-load_dotenv(); # read .env file from current directory
+from dotenv import load_dotenv
+from google import genai
 
-model = os.environ["MODEL"];
-client = genai.Client();
+load_dotenv() # read .env file from current directory
+
+model = os.environ["MODEL"]
+client = genai.Client()
 
 prompt = (
     "A merchant writes: 'My settlement for yesterday hasn't arrived, "
@@ -16,15 +16,15 @@ prompt = (
     "provide answer in json format"
 )
 
-start = time.perf_counter();
-response = client.models.generate_content(model=model, contents=prompt);
+start = time.perf_counter()
+response = client.models.generate_content(model=model, contents=prompt)
 
-elapsed = time.perf_counter()-start;
+elapsed = time.perf_counter()-start
 
-print("Answer:",response.text );
-print(f"latency: {elapsed:.2f} seconds");
+print("Answer:",response.text )
+print(f"latency: {elapsed:.2f} seconds")
 
-usage = response.usage_metadata;
+usage = response.usage_metadata
 print("INPUT TOKENS:", usage.prompt_token_count)
 print("OUTPUT TOKENS:", usage.candidates_token_count)   
 print("THINKING TOKENS:", usage.thoughts_token_count)
