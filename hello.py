@@ -13,7 +13,7 @@ client = genai.Client()
 prompt = (
     "A merchant writes: 'My settlement for yesterday hasn't arrived, "
     "MID 482910, amount Rs 45,000. Please fix urgently.' "
-    "provide answer in json format"
+    "provide json in text format"
 )
 
 start = time.perf_counter()
