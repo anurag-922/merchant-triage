@@ -1,0 +1,34 @@
+id,received_date,subject,body
+E001,2026-12-01,Settlement not received,"Hi team, yesterday's settlement of Rs 32,450 is still not credited in my account. MID 300114. Please check and update."
+E002,2026-12-01,URGENT!!!! PAYMENT FAILED,"CUSTOMER PAID 1,899 BY CARD, MACHINE SHOWED DECLINED BUT HIS ACCOUNT GOT DEBITED. HE IS STANDING IN MY SHOP. WHAT DO I DO???"
+E003,2026-12-02,Need settlement statement,Pls share settlement statement for Nov month for MID 451207. CA needs it.
+E004,2026-12-02,chargeback notice,"We got a chargeback email for txn of ₹8,200 dated 18 Nov. It says respond by 4th Dec. What documents do you need?
+Merchant ID 220981"
+E005,2026-12-03,refund,"Customer returned the shoes, pls refund 2499 to his card. Order no 77812."
+E006,2026-12-03,settlement,Sir 2 din se settlement nahi aaya. MID 118830. Amount approx 18k hoga. Supplier ko kal tak payment karna hai warna maal nahi dega
+E007,2026-12-04,transaction list,Can you send me all transactions between 1 Nov and 15 Nov for MID 509922? Need it for reconciliation.
+E008,2026-12-04,machine not working,"My POS terminal is showing 'communication error' since morning, cant take any card payment. Only cash now. MID 300114"
+E009,2026-12-05,Settlement short,"Received settlement today but its 14,000 less than my sales report. Expected 52,300, got 38,300. MID 667120"
+E010,2026-12-07,Double charge,"Hello, one customer card got charged two times for Rs.1,150 on 5 Dec. Please reverse the extra one. MID 451207"
+E011,2026-12-07,call me,Call me asap. Very important.
+E012,2026-12-08,paise wapas chahiye,"Customer ne bank mein complaint daal di hai for ₹6,700 aur bank ne amount hold kar liya. Mujhe refund wapas chahiye."
+E013,2026-12-08,KYC pending,I submitted my GST certificate and PAN for onboarding 10 days back. Account still not activated. When can I start?
+E014,2026-12-09,settlement issue,"Hi, my settlement for 7th Dec (around 21,000) has not come. Also please send settlement statement for last week.
+MID 118830"
+E015,2026-12-09,UPI payment stuck,"Customer paid 450 via UPI, it shows pending on my side for 3 hours. Customer says money gone from his account."
+E016,2026-12-10,Fraud??,"I see 6 transactions on my dashboard last night that I did not do, total 74k. Someone has my login?? MID 220981. Please block."
+E017,2026-12-10,transactions data,send yesterday transactions excel for MID 667120
+E018,2026-12-11,Refund status,"I initiated refund of ₹3,200 for order 9921 on 2 Dec, customer says not received yet. Pls check"
+E019,2026-12-11,chargeback,"Got a chargeback for ₹12,500 on a txn from October. Deadline is 28 Dec. Attaching invoice. MID 509922"
+E020,2026-12-14,Settlement delay - 5 days,"Dear Team,
+It has been 5 working days and settlement of INR 1.75 lakh for MID 773401 is pending. This is unacceptable. Please escalate."
+E021,2026-12-14,GST report,"Need all my transactions from 1st Oct to 30th Nov for GST filing, due tomorrow. MID 300114"
+E022,2026-12-15,Card declined for all customers,"Since 11am every card payment is getting declined, UPI working fine. Losing sales. MID 451207"
+E023,2026-12-15,Change bank account,I want to change my settlement bank account to HDFC. What is the process?
+E024,2026-12-16,statement,please email settlement report for 1-12-2026 to 15-12-2026. merchant code AB4471
+E025,2026-12-16,Refund for cancelled booking,"Guest cancelled his booking, need to refund 4.5k back to his UPI. How do I do it from dashboard?"
+E026,2026-12-17,Pre-arbitration,Received pre-arbitration notice from Visa for $120 international txn. Need to respond by 18 Dec. MID 773401
+E027,2026-12-17,txn report,"Need txn report of today till now for MID 667120, a customer is claiming he paid but I cant find it."
+E028,2026-12-18,2 kaam,"Bhai 2 kaam hai. Ek customer ka 899 refund karna hai, order cancel hua. Aur parso ka settlement bhi nahi aaya, ~9,800. MID 118830"
+E029,2026-12-18,settlement details,"Pls send me settlement details for last month, MID 220981"
+E030,2026-12-19,chargeback or refund?,"A customer is saying he will raise a chargeback for Rs 5,600 if I dont refund him. What should I do? MID 509922"
