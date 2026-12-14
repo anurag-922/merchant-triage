@@ -66,3 +66,11 @@ Verify the secret is ignored:
 git check-ignore -v .env
 ```
 
+'''
+Experiment free form json
+Run	Parsed?	Shape	Merchant ID key	Amount	Urgency
+1	✅	nested in merchant_query	mid	"Rs 45,000" (text)	high
+2	❌ fences	flat	mid	"Rs 45,000" (text)	high
+3	✅	nested	merchant_id	45000 (number), key amount_rs	high
+4	❌ fences	flat	merchant_id	45000 (number)	priority: urgent
+5	✅	nested	merchant_id	"Rs 45,000" (text)	high
