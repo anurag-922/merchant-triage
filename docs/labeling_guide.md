@@ -1,4 +1,4 @@
-# Merchant Triage Labeling Guide (v0.2)
+# Merchant Triage Labeling Guide (v0.3)
 
 Apply these rules to every email, in order. Label only what the email states or what these rules let you derive. Never guess.
 
@@ -49,6 +49,7 @@ Pick exactly one value. Never invent a new one.
 **Key distinctions**
 - `settlement_delay` vs `payment_failure`: who is missing money? The merchant means `settlement_delay`. The customer means `payment_failure`.
 - `settlement_delay` vs `settlement_report`: is money missing, or is the merchant asking for data? Missing money means `settlement_delay`, even if they also ask for a statement.
+- `payment_failure` vs `refund`: a double charge or wrong charge is a `payment_failure`, even when the merchant asks to "refund" the extra charge. The root problem is a processing error. Use `refund` only when the merchant returns money for a business reason (returned order, cancelled service, goodwill).
 - Category is never decided by urgency or by whether an amount is present.
 
 ## Urgency
@@ -70,6 +71,10 @@ Judge by **business impact**, not tone. Capital letters, "URGENT", "ASAP" or exc
 **P3** for everything else: routine requests, report requests with no near deadline, questions, feedback, vague emails, spam.
 
 If several conditions apply, use the highest level.
+
+**Urgency clarifications**
+- **Threatened escalation:** a customer or merchant *threatening* to go to the bank, file a chargeback, or complain does not raise urgency, and does not make it a `chargeback`. Label it by its normal rules until a dispute is actually raised.
+- **Deadlines more than 3 days away:** a stated deadline more than 3 calendar days after the received date does not raise urgency. A report request with such a deadline is `P3`.
 
 ## merchant_id
 
@@ -126,17 +131,8 @@ Relative dates need a reference date, so `data/emails.csv` needs a `received_dat
 
 `id, received_date, subject, body`
 
-## Open decisions (confirm or change)
-
-These were product choices made while revising the guide. Change any you disagree with, then delete this section.
-
-1. Card machine/terminal and onboarding/KYC issues go to `other`. Alternative: give them their own categories.
-2. `settlement_delay` was added as its own category, separate from `payment_failure`.
-3. The tie-break order places `settlement_delay` second, after `chargeback`.
-4. P1 "near deadline" means within 3 calendar days.
-5. Ranges use the larger value.
-
 ## Changelog
 
+- **v0.3:** After testing on sample emails A, B and C: added rules for double charge vs refund, threatened escalation, and deadlines more than 3 days away. Accepted the v0.2 open decisions as written (terminal/KYC issues go to `other`; `settlement_delay` is its own category, second in tie-break order; "near deadline" means within 3 calendar days; ranges use the larger value).
 - **v0.2:** Split missing-money cases into `settlement_delay` (merchant) and `payment_failure` (customer). Renamed the data-request categories to `settlement_report` and `transaction_report`. Replaced `range` with `date_from`/`date_to`. Used `null` for all missing values. Added rules for `merchant_id` format, lakh/k amounts, relative dates, summary and tone. Made the P1 conditions concrete. Fixed the circular tie-break rule.
 - **v0.1:** First draft.
