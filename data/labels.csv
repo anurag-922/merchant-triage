@@ -1,0 +1,31 @@
+id,category,urgency,merchant_id,amount,date_from,date_to,summary,notes
+E001,settlement_delay,P2,300114,32450,,,Previous day's settlement not credited to merchant account.,
+E002,payment_failure,P2,,1899,,,Card payment declined but customer's account was debited.,Caps/tone ignored per guide; no business impact beyond one payment.
+E003,settlement_report,P3,451207,,2026-11-01,2026-11-30,Merchant requests November settlement statement for their accountant.,
+E004,chargeback,P1,220981,8200,,,"Chargeback on 18 Nov transaction; response due 4 Dec, documents requested.",Deadline 2 days after received date -> P1.
+E005,refund,P3,,2499,,,Merchant requests refund to customer's card for returned order.,"REVIEW: new refund request, money not stuck -> P3; could argue P2."
+E006,settlement_delay,P1,118830,18000,,,Settlement not received for 2 days; supplier payment due tomorrow.,Stated business impact (supplier) -> P1. 'approx 18k' -> 18000.
+E007,transaction_report,P3,509922,,2026-11-01,2026-11-15,Merchant requests transactions from 1 to 15 November for reconciliation.,
+E008,other,P1,300114,,,,POS terminal communication error; merchant cannot accept card payments.,REVIEW: terminal issues go to other. P1 assumes 'cannot accept payments' means digital payments; cash still works.
+E009,settlement_delay,P2,667120,14000,,,"Settlement received but 14,000 short of expected amount.","REVIEW: several amounts; shortfall 14,000 is stated explicitly so it is the primary-issue amount (no arithmetic done)."
+E010,payment_failure,P2,451207,1150,,,Customer card charged twice on 5 Dec; merchant asks to reverse duplicate.,Double charge -> payment_failure per v0.3 rule.
+E011,other,P3,,,,,Merchant asks for an urgent call without stating any issue.,Vague; urgency words ignored.
+E012,chargeback,P2,,6700,,,"Customer complained to bank, which put amount on hold; merchant wants it back.",REVIEW: says 'refund' but a bank dispute exists -> chargeback (tie-break 1). No deadline -> P2.
+E013,other,P2,,,,,Onboarding documents submitted 10 days ago; account still not activated.,KYC/onboarding -> other. Merchant blocked -> P2.
+E014,settlement_delay,P2,118830,21000,,,7 Dec settlement not received; merchant also requests last week's statement.,Two issues: delay (P2) outranks report (P3). Dates null because primary category is not a report.
+E015,payment_failure,P2,,450,,,Customer UPI payment pending for 3 hours though money left customer's account.,
+E016,other,P1,220981,74000,,,Merchant reports six unrecognised transactions totalling 74k and possible account compromise.,REVIEW: guide has no fraud category -> other. Suspected fraud -> P1. Gap: consider a fraud category.
+E017,transaction_report,P3,667120,,2026-12-09,2026-12-09,Merchant requests previous day's transactions as an Excel file.,'yesterday' from received date 2026-12-10.
+E018,refund,P2,,3200,,,Refund initiated 2 Dec for order not yet received by customer.,Pending refund -> P2.
+E019,chargeback,P2,509922,12500,,,Chargeback on October transaction; response deadline 28 Dec; invoice attached.,Deadline more than 3 days away -> P2.
+E020,settlement_delay,P2,773401,175000,,,Settlement of 1.75 lakh pending for 5 working days; merchant requests escalation.,"'Unacceptable' is tone, no concrete impact stated -> P2."
+E021,transaction_report,P1,300114,,2026-10-01,2026-11-30,Merchant needs October-November transactions for GST filing due tomorrow.,Regulatory deadline within 3 days -> P1.
+E022,payment_failure,P2,451207,,,,All card payments declined since 11am; UPI still working.,"REVIEW: UPI works, so merchant can still accept some payments -> P2, not P1."
+E023,other,P3,,,,,Merchant asks how to change settlement bank account.,Mentions 'settlement' but nothing is missing -> other.
+E024,settlement_report,P3,AB4471,,2026-12-01,2026-12-15,Merchant requests settlement report for 1 to 15 December.,Dates read as day-month (Indian format). Alphanumeric merchant code.
+E025,refund,P3,,4500,,,Merchant asks how to refund a cancelled booking via dashboard.,'4.5k' -> 4500.
+E026,chargeback,P1,773401,,,,Visa pre-arbitration notice on international transaction; response due 18 Dec.,Deadline 1 day away -> P1. Amount in USD -> null.
+E027,transaction_report,P3,667120,,2026-12-17,2026-12-17,Merchant requests today's transactions to verify a customer's payment claim.,
+E028,settlement_delay,P2,118830,9800,,,Settlement from two days ago not received; merchant also needs a refund.,Two issues: settlement delay (P2) outranks refund (P3); amount from primary issue.
+E029,settlement_report,P3,220981,,2026-11-01,2026-11-30,Merchant requests settlement details for last month.,'last month' from received date 2026-12-18.
+E030,refund,P3,509922,5600,,,Customer threatens chargeback unless refunded; merchant asks for advice.,REVIEW: threatened escalation is not a chargeback (v0.3). Refund vs other is debatable.
